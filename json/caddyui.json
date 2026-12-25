@@ -41,7 +41,7 @@
       "name": "var_caddy_admin_url",
       "label": "Caddy Admin API URL",
       "type": "text",
-      "default": "http://10.10.10.2:2019"
+      "required": true
     },
     {
       "name": "var_caddyui_ingest",
@@ -60,7 +60,7 @@
       "type": "warning"
     },
     {
-      "text": "Caddy must run with --resume so config pushed by CaddyUI survives restarts. Import your Caddyfile into CaddyUI first. See the upstream wiki page Security-and-Users.",
+      "text": "Caddy must run with --resume so config pushed by CaddyUI survives restarts. Import your Caddyfile into CaddyUI first.",
       "type": "info"
     }
   ]

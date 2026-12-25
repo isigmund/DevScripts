@@ -25,6 +25,15 @@ variables
 color
 catch_errors
 
+if [[ -n "${mode:-}" && -z "$var_caddy_admin_url" ]]; then
+  msg_error "var_caddy_admin_url is required for unattended installs."
+  exit 64
+fi
+if [[ -n "$var_caddy_admin_url" && ! "$var_caddy_admin_url" =~ ^https?://[^/]+/?$ ]]; then
+  msg_error "var_caddy_admin_url must look like http://10.10.10.2:2019 (no path), got: ${var_caddy_admin_url}"
+  exit 64
+fi
+
 function update_script() {
   header_info
   check_container_storage

@@ -13,14 +13,16 @@ setting_up_container
 network_check
 update_os
 
-var_caddy_admin_url=$(prompt_input_required "Caddy admin API URL (private address of your Caddy, port 2019):" "http://10.10.10.2:2019" 120 "var_caddy_admin_url")
+if [[ -z "${var_caddy_admin_url:-}" ]]; then
+  read -r -p "${TAB3}Caddy admin API URL (for example http://10.10.10.2:2019): " var_caddy_admin_url || true
+fi
 var_caddy_admin_url="${var_caddy_admin_url%/}"
 if [[ ! "$var_caddy_admin_url" =~ ^https?://[^/]+$ ]]; then
   msg_error "Caddy admin API URL must look like http://10.10.10.2:2019 (no path), got: ${var_caddy_admin_url}"
   exit 64
 fi
 if [[ -z "${var_caddyui_ingest:-}" ]]; then
-  prompt_confirm "Enable log ingest from Caddy on port 9019?" "n" 60 && var_caddyui_ingest="yes" || var_caddyui_ingest="no"
+  read -r -p "${TAB3}Enable log ingest from Caddy on port 9019? [y/N]: " var_caddyui_ingest || true
 fi
 ingest_listen=""
 if [[ "${var_caddyui_ingest,,}" =~ ^(y|yes)$ ]]; then
