@@ -1,0 +1,67 @@
+{
+  "name": "CaddyUI",
+  "slug": "caddyui",
+  "categories": [
+    21
+  ],
+  "date_created": "2026-12-25",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": [
+    "amd64"
+  ],
+  "interface_port": 8080,
+  "documentation": "https://github.com/X4Applegate/caddyui/wiki",
+  "website": "https://github.com/X4Applegate/caddyui",
+  "repository": "https://github.com/X4Applegate/caddyui",
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/caddy.webp",
+  "description": "CaddyUI is a web interface for managing one or more Caddy servers through their admin API. It handles sites, reverse proxies and certificates, can import an existing Caddyfile, and shows access analytics and server logs.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/caddyui.sh",
+      "config_path": "/opt/caddyui_data/caddyui.env",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_caddy_admin_url",
+      "label": "Caddy Admin API URL",
+      "type": "text",
+      "default": "http://10.10.10.2:2019"
+    },
+    {
+      "name": "var_caddyui_ingest",
+      "label": "Enable Log Ingest (port 9019)",
+      "type": "boolean",
+      "default": "no"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Create the admin account right after install: the first visitor to port 8080 claims it.",
+      "type": "warning"
+    },
+    {
+      "text": "Caddy's admin API (port 2019) has no authentication. Bind it to a private network and firewall it so only CaddyUI can reach it.",
+      "type": "warning"
+    },
+    {
+      "text": "Caddy must run with --resume so config pushed by CaddyUI survives restarts. Import your Caddyfile into CaddyUI first. See the upstream wiki page Security-and-Users.",
+      "type": "info"
+    }
+  ]
+}
