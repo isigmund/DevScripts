@@ -25,7 +25,7 @@ variables
 color
 catch_errors
 
-if [[ -n "${mode:-}" && -z "$var_caddy_admin_url" ]]; then
+if [[ -n "${mode:-}" && "${mode,,}" != "appdefaults" && -z "$var_caddy_admin_url" ]]; then
   msg_error "var_caddy_admin_url is required for unattended installs."
   exit 64
 fi

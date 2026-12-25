@@ -24,7 +24,7 @@ fi
 if [[ -z "${var_caddyui_ingest:-}" ]]; then
   read -r -p "${TAB3}Enable log ingest from Caddy on port 9019? [y/N]: " var_caddyui_ingest || true
 fi
-ingest_listen=""
+ingest_listen="127.0.0.1:9019"
 if [[ "${var_caddyui_ingest,,}" =~ ^(y|yes)$ ]]; then
   ingest_listen="0.0.0.0:9019"
 fi
